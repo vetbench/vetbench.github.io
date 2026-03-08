@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="title" content="Can Vision-Language Models Solve the Shell Game? - Tiedong Liu, Wee Sun Lee">
+  <meta name="description" content="We introduce VET-Bench, a synthetic benchmark for visual entity tracking, and propose SGCoT to solve the shell game with VLMs achieving 90%+ accuracy.">
+  <meta name="keywords" content="visual entity tracking, VET-Bench, shell game, vision-language models, VLM, chain-of-thought, SGCoT, spatiotemporal reasoning, video understanding">
+  <meta name="author" content="Tiedong Liu, Wee Sun Lee">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="National University of Singapore">
+  <meta property="og:title" content="Can Vision-Language Models Solve the Shell Game?">
+  <meta property="og:description" content="We introduce VET-Bench, a synthetic benchmark for visual entity tracking, and propose SGCoT to solve the shell game with VLMs achieving 90%+ accuracy.">
+  <meta property="og:url" content="https://liutiedong.github.io/shellgame">
+  <meta property="og:image" content="https://liutiedong.github.io/shellgame/static/images/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-01-01T00:00:00.000Z">
+  <meta property="article:author" content="Tiedong Liu">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Can Vision-Language Models Solve the Shell Game?">
+  <meta name="twitter:description" content="We introduce VET-Bench, a synthetic benchmark for visual entity tracking, and propose SGCoT to solve the shell game with VLMs achieving 90%+ accuracy.">
+  <meta name="twitter:image" content="https://liutiedong.github.io/shellgame/static/images/social_preview.png">
+
+  <meta name="citation_title" content="Can Vision-Language Models Solve the Shell Game?">
+  <meta name="citation_author" content="Liu, Tiedong">
+  <meta name="citation_author" content="Lee, Wee Sun">
+  <meta name="citation_publication_date" content="2026">
+
+  <meta name="theme-color" content="#2563eb">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <title>Can Vision-Language Models Solve the Shell Game?</title>
+
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/favicon.ico">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Can Vision-Language Models Solve the Shell Game?",
+    "description": "We introduce VET-Bench, a synthetic benchmark for visual entity tracking, and propose SGCoT to solve the shell game with VLMs achieving 90%+ accuracy.",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Tiedong Liu",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "National University of Singapore"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Wee Sun Lee",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "National University of Singapore"
+        }
+      }
+    ],
+    "datePublished": "2026",
+    "url": "https://liutiedong.github.io/shellgame",
+    "keywords": ["visual entity tracking", "VET-Bench", "shell game", "vision-language models", "chain-of-thought", "SGCoT"],
+    "isAccessibleForFree": true
+  }
+  </script>
+</head>
+<body>
+
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">Can Vision-Language Models Solve the Shell Game?</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://liutiedong.github.io" target="_blank">Tiedong Liu</a>,
+              </span>
+              <span class="author-block">
+                <a href="https://www.comp.nus.edu.sg/~leews/" target="_blank">Wee Sun Lee</a>
+              </span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">National University of Singapore</span>
+            </div>
+            <div class="publication-venue">Preprint 2026</div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/placeholder" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/placeholder" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://github.com/liutiedong/shellgame" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser Figure -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <figure class="image teaser-figure">
+          <img src="static/images/teaser.png" alt="Overview of VET-Bench: a synthetic diagnostic testbed for visual entity tracking in VLMs. The benchmark features cups game and cards game tasks where visually identical objects are shuffled." loading="lazy">
+        </figure>
+        <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
+          <strong>VET-Bench</strong> is a synthetic diagnostic testbed featuring visually identical objects that forces models to track entities solely through spatiotemporal continuity. State-of-the-art VLMs perform at random chance, while our proposed <strong>SGCoT</strong> achieves 91% accuracy.
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Visual entity tracking is an innate cognitive ability in humans, yet it remains a critical bottleneck for Vision-Language Models (VLMs). This deficit is often obscured in existing video benchmarks by visual shortcuts. We introduce <strong>VET-Bench</strong>, a synthetic diagnostic testbed featuring visually identical objects that necessitate tracking exclusively through spatiotemporal continuity. Our experiments reveal that current state-of-the-art VLMs perform at or near chance level on VET-Bench, exposing a fundamental limitation: an over-reliance on static frame-level features and a failure to maintain entity representations over time. We provide a theoretical analysis drawing connections to the state-tracking problem, proving that fixed-depth transformer-based VLMs are fundamentally limited in tracking indistinguishable objects without intermediate supervision due to expressivity constraints. To address this, we propose <strong>Spatiotemporal Grounded Chain-of-Thought (SGCoT)</strong>: generating object trajectories as explicit intermediate states. Leveraging Molmo2's object tracking ability, we elicit SGCoT reasoning by finetuning on synthesized text-only data for alignment. Our method achieves state-of-the-art accuracy above 90% on VET-Bench, demonstrating that VLMs can reliably solve the video shell-game task end-to-end without external tools.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Results -->
+  <!-- <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Key Results</h2>
+        </div>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-full">
+          <figure class="image">
+            <img src="static/images/main_results.png" alt="Bar chart showing VLM performance on VET-Bench. All models perform near random chance (33%) while Molmo2-SGCoT achieves 91% accuracy." loading="lazy" style="border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
+          </figure>
+          <div class="content has-text-justified" style="margin-top: 1.5rem;">
+            <p>
+              Performance of 16 state-of-the-art VLMs on VET-Bench, consisting of 50 cups-game and 50 cards-game videos featuring 3 objects and 5 swaps (~12 seconds). <strong>All existing VLMs perform near the random guessing baseline (33%)</strong>. Our fine-tuned Molmo2-SGCoT achieves <strong>91% accuracy</strong>, demonstrating that VLMs can reliably solve the shell game when equipped with Spatiotemporal Grounded Chain-of-Thought.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- Motivation -->
+  <!-- <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Why the Shell Game?</h2>
+        </div>
+      </div>
+
+      <div class="content has-text-justified">
+        <p>
+          Existing video benchmarks like the Perception Test attempt to evaluate visual entity tracking using real-world recordings. However, our audit reveals that many clips contain <strong>appearance cues</strong>&mdash;distinctive or transparent cups&mdash;that allow models to solve the task by simply re-identifying objects from a single frame, rather than performing genuine temporal tracking.
+        </p>
+        <p>
+          For example, <strong>Gemini-3-Pro</strong> achieves 80% on the full Perception Test cups-game subset, but drops to <strong>30.77%</strong> (no better than random guessing) when restricted to 3 identical, opaque cups with at least one swap. This confirms that visual entity tracking is the critical bottleneck, and high aggregate scores can mask fundamental failures.
+        </p>
+      </div>
+
+      <div class="columns is-multiline stats-grid" style="margin-top: 2rem;">
+        <div class="column is-one-third">
+          <div class="stat-card">
+            <div class="stat-number">80%</div>
+            <div class="stat-arrow">&darr;</div>
+            <div class="stat-number highlight">31%</div>
+            <div class="stat-label">Gemini-3-Pro on Perception Test<br>(full &rarr; filtered subset)</div>
+          </div>
+        </div>
+        <div class="column is-one-third">
+          <div class="stat-card">
+            <div class="stat-number highlight">~33%</div>
+            <div class="stat-label">All VLMs on VET-Bench<br>(= random chance)</div>
+          </div>
+        </div>
+        <div class="column is-one-third">
+          <div class="stat-card">
+            <div class="stat-number accent">91%</div>
+            <div class="stat-label">Molmo2-SGCoT on VET-Bench<br>(our method)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- VET-Bench -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">VET-Bench</h2>
+        </div>
+      </div>
+
+      <div class="content has-text-justified">
+        <p>
+          VET-Bench is a synthetic diagnostic benchmark designed to isolate spatiotemporal perception from frame-level appearance cues. Videos are rendered using three.js, supporting full synthetic variation in color, material, texture, lighting, and camera viewpoint. The benchmark features two canonical visual entity tracking tasks:
+        </p>
+      </div>
+
+      <div class="columns is-centered" style="margin-top: 1rem;">
+        <div class="column is-half">
+          <div class="task-card">
+            <div class="task-icon">🎯</div>
+            <h3 class="task-title">Cups Game (Shell Game)</h3>
+            <p class="task-desc">Track a ball hidden beneath visually identical opaque cups that undergo positional swaps.</p>
+          </div>
+        </div>
+        <div class="column is-half">
+          <div class="task-card">
+            <div class="task-icon">🃏</div>
+            <h3 class="task-title">Cards Game (Three-Card Monte)</h3>
+            <p class="task-desc">Track a target card after being flipped face-down and shuffled among identical cards.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content has-text-justified" style="margin-top: 1.5rem;">
+        <p>
+          Crucially, VET-Bench ensures that no single frame reveals either the target's identity or the swap operation. This forces VLMs to rely exclusively on fine-grained spatiotemporal perception across frames, exposing their true tracking capabilities.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Theoretical Analysis -->
+  <!-- <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Theoretical Analysis</h2>
+        </div>
+      </div>
+
+      <div class="content has-text-justified">
+        <p>
+          We provide a theoretical analysis proving that visual entity tracking is <strong>NC<sup>1</sup>-complete</strong> for <em>k</em> &ge; 5 objects. This has important implications:
+        </p>
+        <ul>
+          <li>Constant-depth transformers can be simulated within the circuit class TC<sup>0</sup>.</li>
+          <li>Under the widely held conjecture TC<sup>0</sup> &subne; NC<sup>1</sup>, fixed-depth transformers are <strong>fundamentally incapable</strong> of solving visual entity tracking on arbitrary-length sequences.</li>
+          <li>This establishes the <strong>theoretical necessity of Chain-of-Thought</strong> (intermediate computation) for solving the shell game.</li>
+        </ul>
+        <p>
+          We empirically verify this by training Qwen2.5-VL-3B on 500 synthetic videos with direct-answer supervision. The training loss remains stagnant at chance level even after 60 epochs, confirming that VLMs cannot learn visual entity tracking without intermediate supervision.
+        </p>
+      </div>
+
+      <div class="theorem-box">
+        <div class="theorem-label">Theorem 1</div>
+        <p>For any fixed <em>k</em> &ge; 5, TRACK<sub>k</sub> is NC<sup>1</sup>-complete.</p>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- Method: SGCoT -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Spatiotemporal Grounded Chain-of-Thought (SGCoT)</h2>
+        </div>
+      </div>
+
+      <div class="content has-text-justified">
+        <p>
+          We propose <strong>SGCoT</strong>, which leverages Molmo2's native object tracking capability to generate spatiotemporal grounded object trajectories as intermediate states before providing the final answer. The key insight is to transform perception into a reasoning process.
+        </p>
+      </div>
+
+      <div class="sgcot-example">
+        <div class="sgcot-prompt">
+          <span class="sgcot-label">Prompt</span>
+          Track the Queen of Hearts and answer where is the Queen of Hearts at the end of the video?
+        </div>
+        <div class="sgcot-response">
+          <span class="sgcot-label">Response</span>
+          <code>&lt;tracks coords="0.0 1 745 512; 0.5 1 745 512; 1.0 1 745 500; ... 12.0 1 <span class="sgcot-highlight">247 500</span>"&gt;the Queen of Hearts&lt;/tracks&gt;</code> Answer: <span class="sgcot-answer">left</span>.
+        </div>
+      </div>
+
+      <!-- <div class="content has-text-justified" style="margin-top: 2rem;">
+        <h4>Why does SGCoT work?</h4>
+        <ul>
+          <li><strong>Precise temporal alignment</strong> &mdash; Uses discrete timestamps based on frame sampling, avoiding brittle coarse time ranges (e.g., "00:01&ndash;00:02").</li>
+          <li><strong>Fine-grained spatial grounding</strong> &mdash; Uses normalized coordinates (0&ndash;1000) instead of coarse referring expressions ("left", "middle", "right").</li>
+          <li><strong>Efficient training</strong> &mdash; One epoch over 300 text-only samples completes in 3 minutes on a single A100 GPU, improving accuracy from ~33% to 91%.</li>
+        </ul>
+
+        <h4>Training Details</h4>
+        <p>
+          We apply QLoRA fine-tuning to the Molmo2-8B language model while keeping the vision encoder frozen. During training, loss is masked on all synthesized trajectory tokens within <code>&lt;tracks&gt;</code> tags and only the final answer is supervised. This encourages the model to retain its grounding capability while learning to derive answers from the generated trajectories. Notably, <strong>no VET-Bench videos are used during training</strong>&mdash;only synthesized text-only data.
+        </p>
+      </div> -->
+    </div>
+  </section>
+
+  <!-- Failure Mode Analysis -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Why Do VLMs Fail?</h2>
+        </div>
+      </div>
+
+      <div class="content has-text-justified">
+        <p>We categorize the failure modes of existing VLMs into three primary patterns:</p>
+      </div>
+
+      <div class="columns is-multiline" style="margin-top: 1rem;">
+        <div class="column is-one-third">
+          <div class="failure-card">
+            <h4>Direct Answer</h4>
+            <p>Non-reasoning models (Molmo2, PerceptionLM, Doubao-Seed-1.8) output only a final answer without any chain-of-thought, making responses essentially random guesses.</p>
+          </div>
+        </div>
+        <div class="column is-one-third">
+          <div class="failure-card">
+            <h4>Coarse Description</h4>
+            <p>Models identify the initial state but collapse the shuffling phase into a high-level description like <em>"The cups are shuffled... the ball remaining under one of the cups."</em></p>
+          </div>
+        </div>
+        <div class="column is-one-third">
+          <div class="failure-card">
+            <h4>Inaccurate Perception</h4>
+            <p>Reasoning models (Gemini-3) attempt explicit swap sequences with logically valid steps, but grounded in <strong>incorrect visual perceptions</strong>&mdash;misidentifying which entities move or hallucinating swaps.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scaling Analysis -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <!-- <div class="column is-full">
+          <h2 class="title is-3">Scaling Analysis</h2>
+        </div> -->
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-half">
+          <figure class="image">
+            <img src="static/images/swap_count.png" alt="Accuracy vs. swap count: performance drops substantially after just one swap and converges to random guessing." loading="lazy" style="border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
+          </figure>
+          <p class="has-text-centered" style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.95rem;"><strong>(a)</strong> Accuracy vs. Swap Count</p>
+        </div>
+        <div class="column is-half">
+          <figure class="image">
+            <img src="static/images/object_count.png" alt="Accuracy vs. object count: even at N=2, models fail to outperform random baseline, with accuracy scaling as 1/N." loading="lazy" style="border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
+          </figure>
+          <p class="has-text-centered" style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.95rem;"><strong>(b)</strong> Accuracy vs. Object Count</p>
+        </div>
+      </div>
+
+      <div class="content has-text-justified" style="margin-top: 1rem;">
+        <p>
+          <strong>Swap count:</strong> For zero-swap episodes (testing only object permanence), most models achieve near-perfect accuracy. Performance drops substantially with just one swap and quickly converges to random guessing.
+        </p>
+        <p>
+          <strong>Object count:</strong> Even at N=2 (the simplest case), models fail to significantly outperform the random baseline. Accuracy scales as 1/N, indicating that models resort to random guessing rather than genuine entity tracking.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@article{liu2026shellgame,
+  title={Can Vision-Language Models Solve the Shell Game?},
+  author={Liu, Tiedong and Lee, Wee Sun},
+  year={2026},
+  url={https://github.com/liutiedong/shellgame}
+}</code></pre>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content has-text-centered">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>.
+              Licensed under <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

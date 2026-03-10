@@ -102,25 +102,21 @@
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">Can Vision-Language Models Solve the Shell Game?</h1>
+            <h1 class="title is-1 publication-title"><img src="static/images/cup.svg" alt="" style="height: 1.2em; vertical-align: middle; margin-right: 0.2em;"> Can Vision-Language Models Solve the Shell Game?</h1>
             <div class="is-size-5 publication-authors">
-              <span class="author-block">
-                <a href="https://liutiedong.github.io" target="_blank">Tiedong Liu</a>,
-              </span>
-              <span class="author-block">
-                <a href="https://www.comp.nus.edu.sg/~leews/" target="_blank">Wee Sun Lee</a>
-              </span>
+              <span class="author-block">Tiedong Liu,</span>
+              <span class="author-block">Wee Sun Lee</span>
             </div>
 
             <div class="is-size-5 publication-authors">
               <span class="author-block">National University of Singapore</span>
             </div>
-            <div class="publication-venue">Preprint 2026</div>
+            <!-- <div class="publication-venue">Preprint 2026</div> -->
 
             <div class="column has-text-centered">
               <div class="publication-links">
                 <span class="link-block">
-                  <a href="https://arxiv.org/pdf/placeholder" target="_blank"
+                  <a href="https://arxiv.org/pdf/2603.08436" target="_blank"
                   class="external-link button is-normal is-rounded is-dark">
                   <span class="icon"><i class="fas fa-file-pdf"></i></span>
                   <span>Paper</span>
@@ -128,7 +124,7 @@
                 </span>
 
                 <span class="link-block">
-                  <a href="https://arxiv.org/abs/placeholder" target="_blank"
+                  <a href="https://arxiv.org/abs/2603.08436" target="_blank"
                   class="external-link button is-normal is-rounded is-dark">
                   <span class="icon"><i class="ai ai-arxiv"></i></span>
                   <span>arXiv</span>
@@ -140,6 +136,30 @@
                   class="external-link button is-normal is-rounded is-dark">
                   <span class="icon"><i class="fab fa-github"></i></span>
                   <span>Code</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://huggingface.co/datasets/tiedong/vetbench" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-database"></i></span>
+                  <span>Data</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://huggingface.co/tiedong/Molmo2-SGCoT" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="Hugging Face" style="width: 20px; height: 20px; filter: brightness(0) invert(1);"></span>
+                  <span>Model</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://colab.research.google.com/drive/1YXd5QtJXPK1PTSc_wg4xN5vnhNfdUJMG?usp=sharing" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><img src="https://colab.research.google.com/img/colab_favicon_256px.png" alt="Colab" style="width: 20px; height: 20px; filter: brightness(0) invert(1);"></span>
+                  <span>Colab</span>
                   </a>
                 </span>
               </div>
@@ -154,21 +174,47 @@
   <section class="hero teaser">
     <div class="container is-max-desktop">
       <div class="hero-body">
-        <figure class="image teaser-figure">
-          <img src="static/images/teaser.png" alt="Overview of VET-Bench: a synthetic diagnostic testbed for visual entity tracking in VLMs. The benchmark features cups game and cards game tasks where visually identical objects are shuffled." loading="lazy">
-        </figure>
-        <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
-          <strong>VET-Bench</strong> is a synthetic diagnostic testbed featuring visually identical objects that forces models to track entities solely through spatiotemporal continuity. State-of-the-art VLMs perform at random chance, while our proposed <strong>SGCoT</strong> achieves 91% accuracy.
+
+        <div class="columns is-centered" style="margin-top: 1rem;">
+          <div class="column is-half">
+            <div class="task-card">
+              <h3 class="task-title">Cups Game</h3>
+              <p class="task-desc">Track a ball hidden beneath visually identical opaque cups that undergo positional swaps.</p>
+              <video autoplay controls muted loop playsinline preload="metadata" style="width: 100%; border-radius: 8px; margin-top: 1rem;">
+                <source src="static/videos/cup_001.mp4" type="video/mp4">
+              </video>
+              <a href="cup.html" class="play-link">
+                <span class="icon"><i class="fas fa-play"></i></span>
+                <span>Play the Cups Game</span>
+              </a>
+            </div>
+          </div>
+          <div class="column is-half">
+            <div class="task-card">
+              <h3 class="task-title">Cards Game</h3>
+              <p class="task-desc">Track a target card after being flipped face-down and shuffled.</p>
+              <video autoplay controls muted loop playsinline preload="metadata" style="width: 100%; border-radius: 8px; margin-top: 1rem;">
+                <source src="static/videos/card_001.mp4" type="video/mp4">
+              </video>
+              <a href="card.html" class="play-link">
+                <span class="icon"><i class="fas fa-play"></i></span>
+                <span>Play the Cards Game</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <h2 class="content has-text-justified" style="margin-top: 1rem;">
+          <strong>Visual Entity Tracking Benchmark (VET-Bench)</strong> is a synthetic diagnostic benchmark simulating the realistic <strong>shell game</strong> with visually indistinguishable objects that forces models to track entities through spatiotemporal continuity. The task is easy for human but difficult for current VLMs. State-of-the-art VLMs perform at random chance, while our proposed <strong>Molmo2-SGCoT</strong> achieves over 90% accuracy.
         </h2>
       </div>
-    </div>
-  </section>
+      </div>
+    </section>
 
   <!-- Abstract -->
   <section class="section hero is-light">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
+        <div class="column is-full">
           <h2 class="title is-3">Abstract</h2>
           <div class="content has-text-justified">
             <p>
@@ -180,29 +226,172 @@
     </div>
   </section>
 
-  <!-- Key Results -->
-  <!-- <section class="section">
+  <!-- VET-Bench -->
+  <section class="section">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
         <div class="column is-full">
-          <h2 class="title is-3">Key Results</h2>
+          <h2 class="title is-3">VET-Bench</h2>
+        </div>
+      </div>
+
+      <div class="content has-text-justified">
+
+        <figure class="image teaser-figure">
+          <img src="static/images/overview.png" alt="Overview of VET-Bench: a synthetic diagnostic testbed for visual entity tracking in VLMs. The benchmark features cups game and cards game tasks where visually identical objects are shuffled." loading="lazy">
+        </figure>
+        <p>
+          VET-Bench is a synthetic diagnostic benchmark designed to isolate spatiotemporal perception from frame-level appearance cues. Videos are rendered using <strong>three.js</strong>, supporting full synthetic variation in color, material, texture, lighting, and camera viewpoint. VET-Bench ensures that no single frame reveals either <strong>(i) the target's identity</strong> or <strong>(ii) the swap operation</strong>, forcing VLMs to rely exclusively on fine-grained spatiotemporal perception across frames.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Results -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Results</h2>
         </div>
       </div>
 
       <div class="columns is-centered">
         <div class="column is-full">
           <figure class="image">
-            <img src="static/images/main_results.png" alt="Bar chart showing VLM performance on VET-Bench. All models perform near random chance (33%) while Molmo2-SGCoT achieves 91% accuracy." loading="lazy" style="border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
+            <img src="static/images/main_results.png" alt="Bar chart showing VLM performance on VET-Bench. All models perform near random chance (0.33) while Molmo2-SGCoT achieves over 0.90 accuracy." loading="lazy" style="border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
           </figure>
           <div class="content has-text-justified" style="margin-top: 1.5rem;">
             <p>
-              Performance of 16 state-of-the-art VLMs on VET-Bench, consisting of 50 cups-game and 50 cards-game videos featuring 3 objects and 5 swaps (~12 seconds). <strong>All existing VLMs perform near the random guessing baseline (33%)</strong>. Our fine-tuned Molmo2-SGCoT achieves <strong>91% accuracy</strong>, demonstrating that VLMs can reliably solve the shell game when equipped with Spatiotemporal Grounded Chain-of-Thought.
+              Performance of 16 state-of-the-art VLMs on VET-Bench, consisting of 50 cups-game and 50 cards-game videos featuring 3 objects and 5 swaps (~12 seconds). <strong>All existing VLMs perform near the random guessing baseline (33%)</strong>. Our fine-tuned Molmo2-SGCoT achieves over <strong>90% accuracy</strong>.
             </p>
           </div>
         </div>
       </div>
     </div>
-  </section> -->
+  </section>
+  <section class="section">
+    <div class="container is-max-desktop">
+
+      <div class="columns is-centered">
+        <div class="column is-half">
+          <figure class="image">
+            <img src="static/images/swap_count.png" alt="Accuracy vs. swap count: performance drops substantially after just one swap and converges to random guessing." loading="lazy" style="border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
+          </figure>
+          <p class="has-text-centered" style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.95rem;"><strong>(a)</strong> Accuracy vs. Swap Count</p>
+        </div>
+        <div class="column is-half">
+          <figure class="image">
+            <img src="static/images/object_count.png" alt="Accuracy vs. object count: even at N=2, models fail to outperform random baseline, with accuracy scaling as 1/N." loading="lazy" style="border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
+          </figure>
+          <p class="has-text-centered" style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.95rem;"><strong>(b)</strong> Accuracy vs. Object Count</p>
+        </div>
+      </div>
+
+      <div class="content has-text-justified" style="margin-top: 1rem;">
+        <p>
+          <strong>Swap count:</strong> For non-shuffled episodes, most models achieve near-perfect accuracy. Performance drops substantially with just one swap and quickly converges to random guessing.
+        </p>
+        <p>
+          <strong>Object count:</strong> Even at N=2 (the simplest case), models fail to significantly outperform the random baseline. Accuracy scales as 1/N, indicating that models resort to random guessing rather than genuine entity tracking.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison with Existing Benchmarks -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Comparison with Existing Benchmarks</h2>
+        </div>
+      </div>
+
+      <!-- Perception Test: Visual Shortcuts -->
+      <div class="content has-text-justified">
+        <h4 style="font-weight: 700; color: var(--text-primary); margin-bottom: 1rem;">Visual Shortcuts in the Perception Test</h4>
+        <p>
+          The <a href="https://github.com/google-deepmind/perception_test" target="_blank">Perception Test</a> includes shell-game-style clips, but many contain <strong>appearance cues</strong> that bypass the need for tracking. These include distinctive cups that allow re-identification by appearance, and transparent cups that directly reveal the target.
+        </p>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-5">
+          <figure class="image comparison-figure">
+            <img src="static/images/distinct1.png" alt="Example frames from a video with distinct cups in the Perception Test." loading="lazy">
+          </figure>
+        </div>
+        <div class="column is-5">
+          <figure class="image comparison-figure">
+            <img src="static/images/distinct2.png" alt="Example frames from another video with distinct cups in the Perception Test." loading="lazy">
+          </figure>
+        </div>
+      </div>
+      <p class="has-text-centered" style="color: var(--text-secondary); font-size: 0.95rem;">
+        Example frames from videos involving <strong>distinct cups</strong> in the Perception Test.
+      </p>
+
+      <div class="columns is-centered" style="margin-top: 1.5rem;">
+        <div class="column is-5">
+          <figure class="image comparison-figure">
+            <img src="static/images/transparent1.png" alt="Example frames from a video with transparent cups in the Perception Test." loading="lazy">
+          </figure>
+        </div>
+        <div class="column is-5">
+          <figure class="image comparison-figure">
+            <img src="static/images/transparent2.png" alt="Example frames from another video with transparent cups in the Perception Test." loading="lazy">
+          </figure>
+        </div>
+      </div>
+      <p class="has-text-centered" style="color: var(--text-secondary); font-size: 0.95rem;">
+        Example frames from videos involving <strong>transparent cups</strong> in the Perception Test.
+      </p>
+
+      <div class="columns is-centered" style="margin-top: 1.5rem;">
+        <div class="column is-5">
+          <figure class="image comparison-figure">
+            <img src="static/images/cut1.png" alt="Visual shortcut in video #7632: cut frames at the end reveal the answer." loading="lazy">
+          </figure>
+        </div>
+        <div class="column is-5">
+          <figure class="image comparison-figure">
+            <img src="static/images/cut2.png" alt="Visual shortcut in video #9896: cut frames at the end reveal the answer." loading="lazy">
+          </figure>
+        </div>
+      </div>
+      <p class="has-text-centered" style="color: var(--text-secondary); font-size: 0.95rem;">
+        Visual shortcuts: unedited <strong>cut frames</strong> at the end reveal the answer by showing the cups being lifted.
+      </p>
+
+      <!-- VideoReasonBench Comparison -->
+      <div class="content has-text-justified" style="margin-top: 2.5rem;">
+        <h4 style="font-weight: 700; color: var(--text-primary); margin-bottom: 1rem;">Comparison with VideoReasonBench</h4>
+        <p>
+          <a href="https://arxiv.org/abs/2505.23359" target="_blank">VideoReasonBench</a> includes cups-game-like tasks, but the swap operations are <strong>explicitly indicated by arrows overlaid on the frames</strong>. These visual annotations effectively serve as symbolic "swap tokens", allowing models to reason about state transitions from static in-frame cues. In contrast, VET-Bench has no such frame-level cues&mdash;correctly solving the task requires exploiting spatiotemporal continuity across frames.
+        </p>
+      </div>
+
+      <div class="columns is-centered">
+        <div class="column is-5">
+          <figure class="image comparison-figure">
+            <img src="static/images/vrb1.png" alt="Cups-game task in VideoReasonBench: swap operations are explicitly indicated by red arrows overlaid on the frames." loading="lazy">
+          </figure>
+          <p class="has-text-centered" style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.95rem;"><strong>VideoReasonBench</strong></p>
+        </div>
+        <div class="column is-5">
+          <figure class="image comparison-figure">
+            <img src="static/images/vrb2.png" alt="Cups-game task in VET-Bench: no frame-level cues are provided, requiring spatiotemporal tracking." loading="lazy">
+          </figure>
+          <p class="has-text-centered" style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.95rem;"><strong>VET-Bench</strong></p>
+        </div>
+      </div>
+      <p class="has-text-centered" style="color: var(--text-secondary); font-size: 0.95rem;">
+        VideoReasonBench provides explicit frame-level cues (red arrows) highlighting swap operations, which are absent in VET-Bench.
+      </p>
+
+    </div>
+  </section>
 
   <!-- Motivation -->
   <!-- <section class="section hero is-light">
@@ -247,45 +436,7 @@
     </div>
   </section> -->
 
-  <!-- VET-Bench -->
-  <section class="section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-full">
-          <h2 class="title is-3">VET-Bench</h2>
-        </div>
-      </div>
 
-      <div class="content has-text-justified">
-        <p>
-          VET-Bench is a synthetic diagnostic benchmark designed to isolate spatiotemporal perception from frame-level appearance cues. Videos are rendered using three.js, supporting full synthetic variation in color, material, texture, lighting, and camera viewpoint. The benchmark features two canonical visual entity tracking tasks:
-        </p>
-      </div>
-
-      <div class="columns is-centered" style="margin-top: 1rem;">
-        <div class="column is-half">
-          <div class="task-card">
-            <div class="task-icon">🎯</div>
-            <h3 class="task-title">Cups Game (Shell Game)</h3>
-            <p class="task-desc">Track a ball hidden beneath visually identical opaque cups that undergo positional swaps.</p>
-          </div>
-        </div>
-        <div class="column is-half">
-          <div class="task-card">
-            <div class="task-icon">🃏</div>
-            <h3 class="task-title">Cards Game (Three-Card Monte)</h3>
-            <p class="task-desc">Track a target card after being flipped face-down and shuffled among identical cards.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="content has-text-justified" style="margin-top: 1.5rem;">
-        <p>
-          Crucially, VET-Bench ensures that no single frame reveals either the target's identity or the swap operation. This forces VLMs to rely exclusively on fine-grained spatiotemporal perception across frames, exposing their true tracking capabilities.
-        </p>
-      </div>
-    </div>
-  </section>
 
   <!-- Theoretical Analysis -->
   <!-- <section class="section hero is-light">
@@ -328,18 +479,29 @@
 
       <div class="content has-text-justified">
         <p>
-          We propose <strong>SGCoT</strong>, which leverages Molmo2's native object tracking capability to generate spatiotemporal grounded object trajectories as intermediate states before providing the final answer. The key insight is to transform perception into a reasoning process.
+          We propose <strong>SGCoT</strong>, which leverages Molmo2's native object tracking capability to generate spatiotemporal grounded object trajectories as intermediate states before providing the final answer.
         </p>
       </div>
 
-      <div class="sgcot-example">
-        <div class="sgcot-prompt">
-          <span class="sgcot-label">Prompt</span>
-          Track the Queen of Hearts and answer where is the Queen of Hearts at the end of the video?
+      <div class="columns is-centered" style="align-items: stretch;">
+        <div class="column is-5">
+          <div class="sgcot-video-container">
+            <video autoplay controls muted loop playsinline preload="metadata">
+              <source src="static/videos/card_001.mp4" type="video/mp4">
+            </video>
+          </div>
         </div>
-        <div class="sgcot-response">
-          <span class="sgcot-label">Response</span>
-          <code>&lt;tracks coords="0.0 1 745 512; 0.5 1 745 512; 1.0 1 745 500; ... 12.0 1 <span class="sgcot-highlight">247 500</span>"&gt;the Queen of Hearts&lt;/tracks&gt;</code> Answer: <span class="sgcot-answer">left</span>.
+        <div class="column is-7">
+          <div class="sgcot-example" style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
+            <div class="sgcot-prompt">
+              <span class="sgcot-label">Prompt</span>
+              Track the Queen of Hearts and answer where is the Queen of Hearts at the end of the video?
+            </div>
+            <div class="sgcot-response">
+              <span class="sgcot-label">Response</span>
+              <code>&lt;tracks coords=\"0.0 1 500 504;0.5 1 500 504;1.0 1 500 504;1.5 1 500 431;2.0 1 571 306;2.5 1 664 293;3.0 1 735 389;3.5 1 750 504;4.0 1 750 504;4.5 1 750 504;5.0 1 750 504;5.5 1 750 504;6.0 1 750 504;6.5 1 750 504;7.0 1 750 504;7.5 1 750 480;8.0 1 704 330;8.5 1 614 280;9.0 1 532 352;9.5 1 500 493;10.0 1 539 339;10.5 1 630 280;11.0 1 710 341;11.5 1 750 504;12.0 1 <span class="sgcot-highlight">750 504</span>"&gt;the Queen of Hearts&lt;/tracks&gt;</code>Answer: <span class="sgcot-answer">right</span>.
+            </div>
+          </div>
         </div>
       </div>
 
@@ -360,7 +522,7 @@
   </section>
 
   <!-- Failure Mode Analysis -->
-  <section class="section hero is-light">
+  <!-- <section class="section hero is-light">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
         <div class="column is-full">
@@ -393,42 +555,8 @@
         </div>
       </div>
     </div>
-  </section>
+  </section> -->
 
-  <!-- Scaling Analysis -->
-  <section class="section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <!-- <div class="column is-full">
-          <h2 class="title is-3">Scaling Analysis</h2>
-        </div> -->
-      </div>
-
-      <div class="columns is-centered">
-        <div class="column is-half">
-          <figure class="image">
-            <img src="static/images/swap_count.png" alt="Accuracy vs. swap count: performance drops substantially after just one swap and converges to random guessing." loading="lazy" style="border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
-          </figure>
-          <p class="has-text-centered" style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.95rem;"><strong>(a)</strong> Accuracy vs. Swap Count</p>
-        </div>
-        <div class="column is-half">
-          <figure class="image">
-            <img src="static/images/object_count.png" alt="Accuracy vs. object count: even at N=2, models fail to outperform random baseline, with accuracy scaling as 1/N." loading="lazy" style="border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
-          </figure>
-          <p class="has-text-centered" style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.95rem;"><strong>(b)</strong> Accuracy vs. Object Count</p>
-        </div>
-      </div>
-
-      <div class="content has-text-justified" style="margin-top: 1rem;">
-        <p>
-          <strong>Swap count:</strong> For zero-swap episodes (testing only object permanence), most models achieve near-perfect accuracy. Performance drops substantially with just one swap and quickly converges to random guessing.
-        </p>
-        <p>
-          <strong>Object count:</strong> Even at N=2 (the simplest case), models fail to significantly outperform the random baseline. Accuracy scales as 1/N, indicating that models resort to random guessing rather than genuine entity tracking.
-        </p>
-      </div>
-    </div>
-  </section>
 
   <!-- BibTeX -->
   <section class="section" id="BibTeX">
@@ -440,11 +568,14 @@
           <span class="copy-text">Copy</span>
         </button>
       </div>
-      <pre id="bibtex-code"><code>@article{liu2026shellgame,
-  title={Can Vision-Language Models Solve the Shell Game?},
-  author={Liu, Tiedong and Lee, Wee Sun},
-  year={2026},
-  url={https://github.com/liutiedong/shellgame}
+      <pre id="bibtex-code"><code>@misc{liu2026visionlanguagemodelssolveshell,
+      title={Can Vision-Language Models Solve the Shell Game?}, 
+      author={Tiedong Liu and Wee Sun Lee},
+      year={2026},
+      eprint={2603.08436},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2603.08436}, 
 }</code></pre>
     </div>
   </section>

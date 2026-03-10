@@ -37,10 +37,10 @@ body {
 
 /* Buttons */
 .button {
-  border-radius: var(--border-radius) !important;
+  border-radius: 9999px !important;
   font-weight: 600 !important;
-  transition: var(--transition) !important;
-  border: 2px solid transparent !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border: 1.5px solid var(--border-color) !important;
   position: relative;
   overflow: hidden;
 }
@@ -49,18 +49,18 @@ body {
   background: var(--text-primary) !important;
   border: none !important;
   color: white !important;
-  box-shadow: var(--shadow-md);
+  box-shadow: none;
 }
 
 .button.is-dark:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-  background: var(--primary-color) !important;
+  transform: scale(1.05);
+  background: var(--secondary-color) !important;
+  box-shadow: var(--shadow-sm);
 }
 
 .button.is-dark:active {
-  transform: translateY(0);
-  box-shadow: var(--shadow-md);
+  transform: scale(0.97);
+  box-shadow: none;
 }
 
 .link-block a {
@@ -93,7 +93,7 @@ body {
 }
 
 .teaser-figure img {
-  border-radius: var(--border-radius-lg);
+  border-radius: 0;
   box-shadow: var(--shadow-xl);
   width: 100%;
   height: auto;
@@ -247,8 +247,38 @@ body {
 }
 
 .task-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+  transform: none;
+  box-shadow: var(--shadow-md);
+}
+
+/* Play Link */
+.play-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.6rem 1.25rem;
+  background: var(--text-primary);
+  color: white !important;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.play-link:hover {
+  background: var(--secondary-color);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+}
+
+.play-link:active {
+  transform: scale(0.97);
+}
+
+.play-link .icon {
+  font-size: 0.8rem;
 }
 
 .task-icon {
@@ -325,12 +355,24 @@ body {
 }
 
 /* SGCoT Example */
+.sgcot-video-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.sgcot-video-container video {
+  width: 100%;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
 .sgcot-example {
   background: var(--background-accent);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius-lg);
   overflow: hidden;
-  margin: 1.5rem 0;
+  margin: 0;
   box-shadow: var(--shadow-md);
 }
 
@@ -390,6 +432,37 @@ body {
   color: #10b981;
 }
 
+/* Comparison Figures */
+.comparison-figure {
+  overflow: hidden;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+}
+
+.comparison-figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--border-radius);
+}
+
+/* Highlighted links in content */
+.content.has-text-justified a {
+  color: var(--primary-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.content.has-text-justified a:hover {
+  color: var(--primary-hover);
+  text-decoration-thickness: 2.5px;
+}
+
 /* BibTeX */
 pre {
   background: var(--background-accent) !important;
@@ -415,24 +488,28 @@ code {
 }
 
 .copy-bibtex-btn {
-  background: var(--primary-color);
+  background: var(--text-primary);
   color: white;
   border: none;
-  border-radius: var(--border-radius);
+  border-radius: 9999px;
   padding: 0.75rem 1rem;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  transition: var(--transition);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
 }
 
 .copy-bibtex-btn:hover {
-  background: var(--primary-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  background: var(--secondary-color);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-sm);
+}
+
+.copy-bibtex-btn:active {
+  transform: scale(0.97);
 }
 
 .copy-bibtex-btn.copied {

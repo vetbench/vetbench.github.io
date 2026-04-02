@@ -654,6 +654,38 @@ code {
     padding: 0.5rem 0.9rem !important;
   }
 
+  /* Hero link buttons: three per row, centered wraps */
+  .publication-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0.45rem 0.35rem;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .publication-links .link-block {
+    flex: 0 1 calc((100% - 0.7rem) / 3);
+    max-width: calc((100% - 0.7rem) / 3);
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0;
+  }
+
+  .publication-links .link-block a {
+    margin: 0;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .publication-links .button {
+    margin: 0 !important;
+    width: 100%;
+    min-height: 2.5rem;
+  }
+
   .stat-number {
     font-size: 2rem;
   }
@@ -678,14 +710,20 @@ code {
     padding: 1.5rem 0.75rem;
   }
 
-  .link-block {
-    display: block;
-    margin-bottom: 0.5rem;
+  .publication-links .button.is-glass {
+    font-size: 0.8rem !important;
+    padding: 0.45rem 0.4rem !important;
   }
 
-  .button {
-    width: 100%;
-    justify-content: center;
+  .publication-links .button .icon {
+    width: 22px;
+    height: 22px;
+    font-size: 0.85rem;
+  }
+
+  .publication-links .button .icon .btn-brand-icon {
+    width: 16px;
+    height: 16px;
   }
 }
 
